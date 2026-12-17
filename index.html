@@ -6,13 +6,13 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ядро — электронный дневник школы</title>
-<meta name="description" content="Расписание, оценки, домашка, журнал и помощник к контрольной в одном месте. Вход — на yadro-ed.ru.">
-<link rel="canonical" href="https://about.yadro-ed.ru/">
+<meta name="description" content="Расписание, оценки, домашка, журнал и помощник к контрольной в одном месте. Вход — на yadro-dnevnik.ru.">
+<link rel="canonical" href="https://about.yadro-dnevnik.ru/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ядро">
 <meta property="og:title" content="Ядро — электронный дневник школы">
 <meta property="og:description" content="Расписание, оценки, домашка, журнал и помощник к контрольной в одном месте.">
-<meta property="og:url" content="https://about.yadro-ed.ru/">
+<meta property="og:url" content="https://about.yadro-dnevnik.ru/">
 <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@100..900&display=swap">
 <script>
-/* тема и движение — до первой отрисовки, как на yadro-ed.ru (те же ключи) */
+/* тема и движение — до первой отрисовки, как на yadro-dnevnik.ru (те же ключи) */
 (function(){ try { var t = localStorage.getItem("bai-theme"); if(t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); if(localStorage.getItem("bai-motion") === "off") document.documentElement.setAttribute("data-motion", "off"); } catch(e) {} })();
 </script>
 <style>
@@ -1323,10 +1323,10 @@ html[data-motion="off"] #yd-land *,html[data-motion="off"] #yd-land *::before,ht
 </style>
 </head>
 <body>
-<!-- Витрина «Ядро», собрана из сборки 687 платформы. Вход — на https://yadro-ed.ru. -->
-<noscript><div id="ab-nojs"><h1>Ядро — электронный дневник школы</h1><p>Расписание, оценки, домашка, журнал и помощник к контрольной в одном месте. Чтобы посмотреть пример, включите JavaScript.</p><p><a href="https://yadro-ed.ru">Войти на yadro-ed.ru</a></p></div></noscript>
+<!-- Витрина «Ядро», собрана из сборки 719 платформы. Вход — на https://yadro-dnevnik.ru. -->
+<noscript><div id="ab-nojs"><h1>Ядро — электронный дневник школы</h1><p>Расписание, оценки, домашка, журнал и помощник к контрольной в одном месте. Чтобы посмотреть пример, включите JavaScript.</p><p><a href="https://yadro-dnevnik.ru">Войти на yadro-dnevnik.ru</a></p></div></noscript>
 <script id="support-form">
-/* форма поддержки — та же, что на yadro-ed.ru. Если сервер не принял запрос с этого адреса — честно говорим и даём форму на yadro-ed.ru */
+/* форма поддержки — та же, что на yadro-dnevnik.ru. Если сервер не принял запрос с этого адреса — честно говорим и даём форму на yadro-dnevnik.ru */
 (function(fetch){
 
 /* обращение в поддержку (сборка 670): с экрана входа, со страницы регистрации, из настроек и по ?help=1.
@@ -1337,7 +1337,7 @@ function ydSupport(opts){
   /* сборка 679: opts.mode — "contact" («Написать нам») или "school" (заявка от школы) со страницы входа: без тем, у школы — поле «Школа и город» */
   var MODE = opts.mode === "school" || opts.mode === "contact" ? opts.mode : "";
   var API = "https://functions.yandexcloud.net/d4emaagg63hplr8c38ok";
-  var U = window.__ydUser || null, TOPICS = ["Не могу войти", "Регистрация", "Оценки и расписание", "Ошибка на сайте", "Другое"], topic = TOPICS.indexOf(opts.topic) >= 0 ? opts.topic : "";
+  var U = window.__ydUser || null, TOPICS = (U && U.email && !U.owner ? ["Сменить почту"] : []).concat(["Не могу войти", "Регистрация", "Оценки и расписание", "Ошибка на сайте", "Другое"]), topic = TOPICS.indexOf(opts.topic) >= 0 ? opts.topic : "";
   var thA = document.documentElement.getAttribute("data-theme"), dark = thA === "dark" ? true : thA === "light" ? false : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
   var H = function(x){ return String(x == null ? "" : x).replace(/[<>&"]/g, function(c){ return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]; }); };
   var el = document.createElement("div"); el.id = "yd-sup"; if(dark) el.className = "dk"; var last = document.activeElement;
@@ -1356,6 +1356,8 @@ function ydSupport(opts){
     '<div class="c" role="dialog" aria-modal="true" aria-labelledby="yd-sup-h"><button class="cl" id="yd-sup-x" type="button" aria-label="Закрыть" title="Закрыть">×</button><h1 id="yd-sup-h">' + (MODE === "school" ? "Заявка от школы" : MODE ? "Написать нам" : "Поддержка") + '</h1><p>' + (MODE === "school" ? "Расскажите о школе — напишем, когда откроется подключение." : MODE ? "Вопрос, предложение или сотрудничество. Ответим письмом или позвоним." : "Опишите, что случилось. Ответим письмом или позвоним.") + '</p>' +
     (MODE ? "" : '<div class="tp" role="group" aria-label="Тема обращения">' + TOPICS.map(function(t){ return '<button type="button" data-tp="' + H(t) + '" aria-pressed="' + (t === topic) + '">' + H(t) + '</button>'; }).join("") + '</div>') +
     (MODE === "school" ? '<label for="yd-sup-s">Школа и город</label><input id="yd-sup-s" type="text" maxlength="100" autocomplete="organization">' : "") +
+    /* сборка 704: «Сменить почту» — новая почта отдельным полем; почту меняет администратор */
+    (MODE ? "" : '<div id="yd-sup-mw" hidden><label for="yd-sup-m">Новая почта</label><input id="yd-sup-m" type="email" inputmode="email" maxlength="120" placeholder="name@mail.ru"><p style="margin:-6px 0 12px;font-size:12.5px">Администратор сменит почту, на новый адрес придёт письмо.</p></div>') +
     '<div class="row"><div><label for="yd-sup-n">Как к вам обращаться</label><input id="yd-sup-n" type="text" maxlength="80" autocomplete="name"></div>' +
     '<div><label for="yd-sup-c">Почта или телефон для ответа</label><input id="yd-sup-c" type="text" maxlength="80" autocomplete="email"></div></div>' +
     '<label for="yd-sup-t">' + (MODE === "school" ? "Комментарий" : MODE ? "Сообщение" : "Вопрос") + '</label><textarea id="yd-sup-t" maxlength="' + (MODE ? 1300 : 1500) + '" placeholder="' + (MODE === "school" ? "Сколько классов, что хотите попробовать — по желанию" : MODE ? "О чём хотите написать" : "Что делали, что увидели на экране") + '"></textarea><span class="cn" id="yd-sup-cn">0 / ' + (MODE ? 1300 : 1500) + '</span>' +
@@ -1368,7 +1370,9 @@ function ydSupport(opts){
   document.addEventListener("keydown", onKey, true);
   el.addEventListener("mousedown", function(e){ if(e.target === el && !ft.value.trim()) close(); });
   el.querySelector("#yd-sup-x").onclick = close;
-  if(!MODE) el.querySelector(".tp").onclick = function(e){ var b = e.target.closest("[data-tp]"); if(!b) return; topic = topic === b.dataset.tp ? "" : b.dataset.tp; el.querySelectorAll("[data-tp]").forEach(function(x){ x.setAttribute("aria-pressed", String(x.dataset.tp === topic)); }); };
+  var mw = el.querySelector("#yd-sup-mw"), fm = el.querySelector("#yd-sup-m"), mwSync = function(){ if(mw) mw.hidden = topic !== "Сменить почту"; };
+  if(!MODE) el.querySelector(".tp").onclick = function(e){ var b = e.target.closest("[data-tp]"); if(!b) return; topic = topic === b.dataset.tp ? "" : b.dataset.tp; el.querySelectorAll("[data-tp]").forEach(function(x){ x.setAttribute("aria-pressed", String(x.dataset.tp === topic)); }); mwSync(); if(topic === "Сменить почту" && fm) fm.focus(); };
+  mwSync();
   ft.addEventListener("input", function(){ cn.textContent = ft.value.length + " / " + (MODE ? 1300 : 1500); });
   (fs ? fs : fn.value ? (fc.value ? ft : fc) : fn).focus();
   go.onclick = function(){
@@ -1376,9 +1380,12 @@ function ydSupport(opts){
     if(fs && sch.length < 3){ fs.focus(); return er.textContent = "Напишите, какая школа и из какого города"; }
     if(!c){ fc.focus(); return er.textContent = "Укажите почту или телефон для ответа"; }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c) && !(/^\+?[\d\s()\-]{10,20}$/.test(c) && c.replace(/\D/g, "").length >= 10)){ fc.focus(); return er.textContent = "Проверьте контакт: почта вида name@mail.ru или телефон с кодом"; }
-    if(!fs && t.length < 10){ ft.focus(); return er.textContent = "Опишите вопрос подробнее — хотя бы пару слов"; }
+    var nm = topic === "Сменить почту" && fm ? fm.value.trim().toLowerCase() : "";
+    if(topic === "Сменить почту" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(nm)){ fm.focus(); return er.textContent = "Введите новую почту полностью"; }
+    if(!fs && !nm && t.length < 10){ ft.focus(); return er.textContent = "Опишите вопрос подробнее — хотя бы пару слов"; }
     go.disabled = true; go.textContent = "Отправляю…"; er.textContent = "";
     var body = { name: n, contact: c, text: MODE === "school" ? "Заявка от школы: " + sch + "." + (t ? "\n" + t : "") : MODE ? "Со страницы входа.\n" + t : t, topic: MODE ? "Другое" : topic };
+    if(nm) body.newEmail = nm;
     var send = U && window.yadroApi ? window.yadroApi("support_send", body) : fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ a: "support_send" }, body)) })
       .catch(function(){ throw new Error("Нет связи с сервером. Проверьте интернет и попробуйте ещё раз"); })
       .then(function(r){ return r.json().catch(function(){ return { ok: false, error: "Сервер не ответил. Попробуйте ещё раз через минуту" }; }); })
@@ -1413,7 +1420,7 @@ document.addEventListener("click", function(e){ var w = e.target.closest && e.ta
 window.ydSupport = ydSupport;
 })(function(u, o){
   return window.fetch(u, o).catch(function(){
-    return { json: function(){ return Promise.resolve({ ok: false, error: "Отсюда отправить не вышло. Напишите через форму на yadro-ed.ru: " + "https://yadro-ed.ru/?help=1" }); } };
+    return { json: function(){ return Promise.resolve({ ok: false, error: "Отсюда отправить не вышло. Напишите через форму на yadro-dnevnik.ru: " + "https://yadro-dnevnik.ru/?help=1" }); } };
   });
 });
 </script>
@@ -1464,8 +1471,8 @@ window.ydSupport = ydSupport;
   /* ---------- значки ---------- */
   const ic = (d, w) => `<svg viewBox="0 0 24 24" width="${w || 18}" height="${w || 18}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const ATOM = '<svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><ellipse cx="50" cy="50" rx="40" ry="15"/><ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="15" transform="rotate(120 50 50)"/></g><circle cx="50" cy="50" r="8" fill="currentColor"/></svg>';
-  /* настоящий QR-код адреса yadro-ed.ru (собран заранее) */
-  const QR = '<svg class="lp-qr" viewBox="-1 -1 27 27" aria-hidden="true"><path d="M9 0h1v1h-1zM12 0h2v1h-2zM8 1h1v1h-1zM10 1h3v1h-3zM14 1h1v1h-1zM9 2h1v1h-1zM11 2h3v1h-3zM8 3h4v1h-4zM13 3h1v1h-1zM15 3h2v1h-2zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM8 7h6v1h-6zM16 7h1v1h-1zM1 8h1v1h-1zM3 8h4v1h-4zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM15 8h4v1h-4zM20 8h2v1h-2zM23 8h1v1h-1zM0 9h1v1h-1zM3 9h3v1h-3zM7 9h2v1h-2zM11 9h1v1h-1zM14 9h2v1h-2zM19 9h5v1h-5zM0 10h4v1h-4zM6 10h2v1h-2zM14 10h8v1h-8zM24 10h1v1h-1zM2 11h1v1h-1zM9 11h4v1h-4zM18 11h1v1h-1zM20 11h5v1h-5zM2 12h1v1h-1zM4 12h4v1h-4zM9 12h8v1h-8zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h2v1h-2zM12 13h5v1h-5zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h2v1h-2zM3 14h4v1h-4zM8 14h2v1h-2zM13 14h1v1h-1zM15 14h1v1h-1zM17 14h2v1h-2zM20 14h5v1h-5zM0 15h1v1h-1zM3 15h2v1h-2zM8 15h2v1h-2zM12 15h1v1h-1zM14 15h1v1h-1zM18 15h2v1h-2zM21 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h4v1h-4zM13 16h1v1h-1zM16 16h5v1h-5zM22 16h2v1h-2zM8 17h4v1h-4zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h2v1h-2zM10 18h4v1h-4zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM8 19h1v1h-1zM10 19h2v1h-2zM14 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM23 19h1v1h-1zM8 20h2v1h-2zM11 20h1v1h-1zM13 20h1v1h-1zM15 20h6v1h-6zM24 20h1v1h-1zM8 21h5v1h-5zM15 21h1v1h-1zM17 21h2v1h-2zM23 21h2v1h-2zM13 22h1v1h-1zM16 22h1v1h-1zM20 22h5v1h-5zM8 23h3v1h-3zM12 23h2v1h-2zM17 23h4v1h-4zM22 23h3v1h-3zM9 24h2v1h-2zM16 24h2v1h-2zM21 24h1v1h-1zM24 24h1v1h-1z"/><g fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="6" height="6" rx="1.7"/><rect x="18.5" y="0.5" width="6" height="6" rx="1.7"/><rect x="0.5" y="18.5" width="6" height="6" rx="1.7"/></g><rect x="2" y="2" width="3" height="3" rx=".9"/><rect x="20" y="2" width="3" height="3" rx=".9"/><rect x="2" y="20" width="3" height="3" rx=".9"/></svg>';
+  /* настоящий QR-код адреса yadro-dnevnik.ru (собран заранее) */
+  const QR = '<svg class="lp-qr" viewBox="-1 -1 27 27" aria-hidden="true"><path d="M8 0h2v1h-2zM11 0h3v1h-3zM8 1h1v1h-1zM10 1h2v1h-2zM16 1h1v1h-1zM8 2h1v1h-1zM11 2h3v1h-3zM15 2h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h3v1h-3zM16 4h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM13 5h2v1h-2zM16 5h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM9 7h8v1h-8zM0 8h1v1h-1zM3 8h6v1h-6zM11 8h2v1h-2zM14 8h1v1h-1zM16 8h2v1h-2zM20 8h1v1h-1zM22 8h3v1h-3zM1 9h3v1h-3zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h2v1h-2zM13 9h3v1h-3zM19 9h5v1h-5zM0 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h2v1h-2zM11 10h2v1h-2zM14 10h2v1h-2zM17 10h5v1h-5zM24 10h1v1h-1zM2 11h2v1h-2zM8 11h4v1h-4zM14 11h1v1h-1zM18 11h1v1h-1zM20 11h5v1h-5zM0 12h5v1h-5zM6 12h4v1h-4zM11 12h1v1h-1zM15 12h2v1h-2zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h3v1h-3zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h2v1h-2zM12 13h1v1h-1zM14 13h3v1h-3zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h4v1h-4zM5 14h5v1h-5zM15 14h1v1h-1zM17 14h2v1h-2zM20 14h5v1h-5zM0 15h1v1h-1zM4 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM18 15h2v1h-2zM21 15h2v1h-2zM24 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM6 16h4v1h-4zM11 16h4v1h-4zM16 16h5v1h-5zM22 16h2v1h-2zM8 17h2v1h-2zM11 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h2v1h-2zM8 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM8 19h1v1h-1zM10 19h2v1h-2zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM8 20h2v1h-2zM11 20h2v1h-2zM14 20h7v1h-7zM8 21h2v1h-2zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h2v1h-2zM23 21h2v1h-2zM11 22h1v1h-1zM13 22h2v1h-2zM16 22h1v1h-1zM20 22h5v1h-5zM11 23h1v1h-1zM17 23h4v1h-4zM22 23h3v1h-3zM8 24h4v1h-4zM16 24h2v1h-2zM21 24h1v1h-1zM24 24h1v1h-1z"/><g fill="none" stroke="currentColor" stroke-width="1"><rect x="0.5" y="0.5" width="6" height="6" rx="1.7"/><rect x="18.5" y="0.5" width="6" height="6" rx="1.7"/><rect x="0.5" y="18.5" width="6" height="6" rx="1.7"/></g><rect x="2" y="2" width="3" height="3" rx=".9"/><rect x="20" y="2" width="3" height="3" rx=".9"/><rect x="2" y="20" width="3" height="3" rx=".9"/></svg>';
   const CHEV = '<svg class="dm-chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>';
   const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
   const I = {
@@ -1747,7 +1754,7 @@ window.ydSupport = ydSupport;
       },
       kid: () => {
         const k = K[S.kid], kd = KIDS[S.kid], lt = S.kid ? 0 : HWL.filter(late).length;
-        const weak = k.subj.map((x, i) => ({ x, i })).filter(o => o.x.avg != null).sort((a, b) => a.x.avg - b.x.avg);
+        const weak = k.subj.map((x, i) => ({ x, i })).filter(o => o.x.avg != null).sort((a, b) => avK(a.x) - avK(b.x));
         return `<div class="dm-hd"><p class="dm-ey">Мои дети</p><div class="dm-kids" role="group" aria-label="Ребёнок">` + KIDS.map((x, i) => `<button type="button" class="dm-kd${i === S.kid ? " yl-on" : ""}" data-lp="kid:${i}" aria-pressed="${i === S.kid}"><i>${x.n[0]}</i><span><b>${x.n}</b><small>${x.c}</small></span></button>`).join("") + `</div></div>` +
           `<div class="dm-card dm-k4"><div><b>${fa(k.avg)}</b><span>средний за четверть</span></div><div><b>${k.cnt}</b><span>${pl(k.cnt, ["оценка", "оценки", "оценок"])}</span></div><div${lt ? ' class="yl-bad"' : ""}><b>${lt}</b><span>просрочено домашки</span></div><div><b>${kd.test[0]}</b><span>${kd.test[1]}</span></div></div>` +
           `<div class="dm-ov"><div><div class="dm-card"><h4>Оценки за неделю</h4><p class="dm-rem">Оценку можно отметить сердечком, ${kd.n} это увидит.</p><div class="dm-feed">${k.wk.slice(0, 6).map(x => feedRow(x, true)).join("") || '<p class="dm-rem">За неделю оценок нет.</p>'}</div></div></div>` +
@@ -2250,8 +2257,8 @@ window.ydSupport = ydSupport;
 (function(){
   var dark = (function(){ var a = document.documentElement.getAttribute("data-theme"); return a === "dark" ? true : a === "light" ? false : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); })();
   var card = document.createElement("div");
-  try { window.ydLanding.mount(card, dark, { site: "https://yadro-ed.ru" }); }
-  catch(e) { var d = document.createElement("div"); d.id = "ab-nojs"; d.innerHTML = '<h1>Ядро — электронный дневник школы</h1><p>Страница не загрузилась. Войти можно на <a href="https://yadro-ed.ru">yadro-ed.ru</a>.</p>'; document.body.appendChild(d); try { console.error(e); } catch(x) {} }
+  try { window.ydLanding.mount(card, dark, { site: "https://yadro-dnevnik.ru" }); }
+  catch(e) { var d = document.createElement("div"); d.id = "ab-nojs"; d.innerHTML = '<h1>Ядро — электронный дневник школы</h1><p>Страница не загрузилась. Войти можно на <a href="https://yadro-dnevnik.ru">yadro-dnevnik.ru</a>.</p>'; document.body.appendChild(d); try { console.error(e); } catch(x) {} }
 })();
 </script>
 </body>
